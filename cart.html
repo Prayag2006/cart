@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexShop | Premium Shopping Experience</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #3a86ff;
+      --primary-dark: #2563eb;
+      --secondary: #ff006e;
+      --accent: #8338ec;
+      --light: #f8f9fa;
+      --dark: #1e293b;
+      --darker: #0f172a;
+      --success: #10b981;
+      --gray: #6b7280;
+      --light-gray: #f3f4f6;
+      --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header Styles */
+    header {
+      background: linear-gradient(to right, var(--darker), var(--dark));
+      color: white;
+      padding: 1.5rem 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo i {
+      margin-right: 10px;
+      color: var(--primary);
+    }
+
+    /* Navigation */
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+    }
+
+    /* Cart button */
+    .cart-btn {
+      background: var(--primary);
+      border: none;
+      border-radius: 50px;
+      padding: 10px 20px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .cart-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .cart-count {
+      background: var(--secondary);
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    /* Page container */
+    .page-container {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .active-page {
+      display: block;
+    }
+
+    /* Hero section */
+    .hero {
+      background: linear-gradient(to right, rgba(58, 134, 255, 0.9), rgba(131, 56, 236, 0.8)), url('https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 4rem 0;
+      text-align: center;
+      border-radius: 0 0 20px 20px;
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Product grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin: 3rem 0;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .product-image {
+      height: 200px;
+      /* background: linear-gradient(45deg, #3a86ff, #8338ec); */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--secondary);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .product-info {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      color: var(--primary);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+
+    .product-description {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+
+    .add-to-cart {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .add-to-cart:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Cart page */
+    .cart-page {
+      padding: 2rem 0;
+    }
+
+    .page-title {
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      color: var(--darker);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .cart-container {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 30px;
+    }
+
+    .cart-items {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .cart-summary {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: var(--card-shadow);
+      align-self: start;
+      position: sticky;
+      top: 100px;
+    }
+
+    .summary-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--light-gray);
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding-top: 15px;
+      margin-top: 15px;
+      border-top: 2px solid var(--light-gray);
+    }
+
+    .checkout-btn {
+      background: var(--success);
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      margin-top: 20px;
+      font-size: 1.1rem;
+    }
+
+    .checkout-btn:hover {
+      background: #0da271;
+      transform: translateY(-2px);
+    }
+
+    /* Cart item */
+    .cart-item {
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--light-gray);
+      align-items: center;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-image {
+      height: 100px;
+      background: var(--light-gray);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--gray);
+    }
+
+    .item-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .item-price {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--light-gray);
+      border-radius: 50px;
+      padding: 5px;
+    }
+
+    .quantity-btn {
+      background: var(--gray);
+      color: white;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .quantity-btn:hover {
+      background: var(--dark);
+    }
+
+    .remove-item {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .remove-item:hover {
+      background: #e0005a;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 3rem;
+      color: var(--gray);
+    }
+
+    .empty-cart i {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      color: var(--light-gray);
+    }
+
+    .empty-cart p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .continue-shopping {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .continue-shopping:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    /* Responsive design */
+    @media (max-width: 900px) {
+      .cart-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .cart-summary {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+      }
+      
+      .header-content {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .nav-links {
+        gap: 1.5rem;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .cart-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 15px;
+      }
+      
+      .item-actions {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-store"></i>
+          <span>NexShop</span>
+        </div>
+        <div class="nav-links">
+          <a href="#" class="nav-link" onclick="showPage('products-page')">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+          </a>
+          <button class="cart-btn" onclick="showPage('cart-page')">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+            <div class="cart-count" id="cart-count">0</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Products Page -->
+    <div id="products-page" class="page-container active-page">
+      <div class="hero">
+        <h1>Premium Products Collection</h1>
+        <p>Discover our exclusive range of high-quality products with unbeatable prices and fast shipping.</p>
+      </div>
+
+      <div class="products-grid">
+        <div class="product-card fade-in">
+          <div class="product-image">
+            <div class="product-badge">Popular</div>
+            <img src="360_F_328379347_xEKgEB2wkjAJmcqSTmrg4uKxfWrlL7D9.jpg" alt="" srcset="" style="width: 100%;">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Wireless Headphones</h3>
+            <p class="product-description">Premium sound quality with active noise cancellation technology for immersive audio experience.</p>
+            <p class="product-price">$129.99</p>
+            <button class="add-to-cart" onclick="addToCart('Wireless Headphones', 129.99, 'fas fa-headphones')">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card fade-in">
+          <div class="product-image">
+            <img src="istockphoto-185291412-612x612.jpg" alt="" style="width: 80%;">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Ultrabook Pro</h3>
+            <p class="product-description">Sleek design with powerful performance for professionals. 16GB RAM, 1TB SSD.</p>
+            <p class="product-price">$1499.99</p>
+            <button class="add-to-cart" onclick="addToCart('Ultrabook Pro', 1499.99, 'fas fa-laptop')">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card fade-in">
+          <div class="product-image">
+            <div class="product-badge">New</div>
+            <img src="51AHHmX-17L._UF894,1000_QL80_.jpg" alt="" style="width: 90%;">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Smartphone X</h3>
+            <p class="product-description">Flagship smartphone with advanced camera system and all-day battery life.</p>
+            <p class="product-price">$899.99</p>
+            <button class="add-to-cart" onclick="addToCart('Smartphone X', 899.99, 'fas fa-smartphone')">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card fade-in">
+          <div class="product-image">
+            <img src="61aGUerYAQL._UF1000,1000_QL80_.jpg" alt="" style="width: 40%;">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Smart Watch</h3>
+            <p class="product-description">Track your fitness and stay connected with notifications on your wrist.</p>
+            <p class="product-price">$249.99</p>
+            <button class="add-to-cart" onclick="addToCart('Smart Watch', 249.99, 'fas fa-watch')">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card fade-in">
+          <div class="product-image">
+            <img src="download.jpeg" alt="" style="width: 70%;">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">DSLR Camera</h3>
+            <p class="product-description">Professional-grade camera with 4K video capabilities and interchangeable lenses.</p>
+            <p class="product-price">$1199.99</p>
+            <button class="add-to-cart" onclick="addToCart('DSLR Camera', 1199.99, 'fas fa-camera')">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card fade-in">
+          <div class="product-image">
+            <div class="product-badge">Sale</div>
+            <img src="61L1rQf+4aL.jpg" alt="" style="width: 100%;">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Gaming Console</h3>
+            <p class="product-description">Next-gen gaming console with immersive 4K gaming and ultra-fast loading.</p>
+            <p class="product-price">$499.99</p>
+            <button class="add-to-cart" onclick="addToCart('Gaming Console', 499.99, 'fas fa-gamepad')">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cart-page" class="page-container">
+      <div class="cart-page">
+        <h1 class="page-title">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Your Shopping Cart</span>
+        </h1>
+
+        <div class="cart-container">
+          <div class="cart-items" id="cart-items-container">
+            <!-- Cart items will be dynamically inserted here -->
+          </div>
+
+          <div class="cart-summary">
+            <h2 class="summary-title">Order Summary</h2>
+            <div class="summary-item">
+              <span>Subtotal</span>
+              <span>$<span id="subtotal">0.00</span></span>
+            </div>
+            <div class="summary-item">
+              <span>Shipping</span>
+              <span>$<span id="shipping">0.00</span></span>
+            </div>
+            <div class="summary-item">
+              <span>Tax</span>
+              <span>$<span id="tax">0.00</span></span>
+            </div>
+            <div class="summary-total">
+              <span>Total</span>
+              <span>$<span id="cart-total">0.00</span></span>
+            </div>
+            <button class="checkout-btn">
+              <i class="fas fa-lock"></i> Proceed to Checkout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let cart = [];
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCartCount();
+      
+      // Add animation delays for product cards
+      const cards = document.querySelectorAll('.product-card');
+      cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+      });
+    });
+
+    // Show specific page and hide others
+    function showPage(pageId) {
+      document.querySelectorAll('.page-container').forEach(page => {
+        page.classList.remove('active-page');
+      });
+      document.getElementById(pageId).classList.add('active-page');
+    }
+
+    function addToCart(name, price, icon) {
+      // Check if product already in cart
+      const existingItem = cart.find(item => item.name === name);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ 
+          name, 
+          price, 
+          icon,
+          quantity: 1
+        });
+      }
+      
+      updateCartCount();
+      showNotification(`${name} added to cart!`);
+    }
+
+    function updateCartCount() {
+      const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+      document.getElementById('cart-count').textContent = totalItems;
+    }
+
+    function renderCart() {
+      const cartContainer = document.getElementById('cart-items-container');
+      let subtotal = 0;
+      
+      // Clear cart container
+      cartContainer.innerHTML = '';
+      
+      if (cart.length === 0) {
+        cartContainer.innerHTML = `
+          <div class="empty-cart">
+            <i class="fas fa-shopping-cart"></i>
+            <p>Your cart is empty</p>
+            <button class="continue-shopping" onclick="showPage('products-page')">
+              <i class="fas fa-arrow-left"></i> Continue Shopping
+            </button>
+          </div>
+        `;
+      } else {
+        cart.forEach((item, index) => {
+          const itemTotal = item.price * item.quantity;
+          subtotal += itemTotal;
+          
+          const cartItemElement = document.createElement('div');
+          cartItemElement.className = 'cart-item';
+          cartItemElement.innerHTML = `
+            <div class="item-image">
+              <i class="${item.icon}"></i>
+            </div>
+            <div class="item-details">
+              <h3 class="item-name">${item.name}</h3>
+              <p class="item-price">$${item.price.toFixed(2)}</p>
+            </div>
+            <div class="item-actions">
+              <div class="quantity-control">
+                <button class="quantity-btn" onclick="updateQuantity(${index}, ${item.quantity - 1})">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <span>${item.quantity}</span>
+                <button class="quantity-btn" onclick="updateQuantity(${index}, ${item.quantity + 1})">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+              <button class="remove-item" onclick="removeFromCart(${index})">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          `;
+          
+          cartContainer.appendChild(cartItemElement);
+        });
+      }
+      
+      // Update summary
+      const shipping = subtotal > 0 ? 15 : 0;
+      const tax = subtotal * 0.08;
+      const total = subtotal + shipping + tax;
+      
+      document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+      document.getElementById('shipping').textContent = shipping.toFixed(2);
+      document.getElementById('tax').textContent = tax.toFixed(2);
+      document.getElementById('cart-total').textContent = total.toFixed(2);
+    }
+
+    function updateQuantity(index, newQuantity) {
+      if (newQuantity < 1) {
+        removeFromCart(index);
+        return;
+      }
+      
+      cart[index].quantity = newQuantity;
+      renderCart();
+      updateCartCount();
+    }
+
+    function removeFromCart(index) {
+      const itemName = cart[index].name;
+      cart.splice(index, 1);
+      renderCart();
+      updateCartCount();
+      showNotification(`${itemName} removed from cart`);
+    }
+
+    function showNotification(message) {
+      // Create notification element
+      const notification = document.createElement('div');
+      notification.textContent = message;
+      notification.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--success);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 1000;
+        animation: fadeIn 0.3s ease;
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Remove notification after 3 seconds
+      setTimeout(() => {
+        notification.style.animation = 'fadeOut 0.3s ease';
+        setTimeout(() => {
+          document.body.removeChild(notification);
+        }, 300);
+      }, 3000);
+    }
+
+    // Update cart display when navigating to cart page
+    const cartPage = document.getElementById('cart-page');
+    const observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(mutation) {
+        if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+          if (cartPage.classList.contains('active-page')) {
+            renderCart();
+          }
+        }
+      });
+    });
+
+    observer.observe(cartPage, { attributes: true });
+  </script>
+</body>
+</html>
